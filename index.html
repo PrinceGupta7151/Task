@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">🎓</div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item">
+                <div class="nav-icon">👥</div>
+                <div class="nav-label">Students</div>
+            </a>
+            <a href="#" class="nav-item active">
+                <div class="nav-icon">📋</div>
+                <div class="nav-label">Lesson Plan</div>
+            </a>
+            <a href="#" class="nav-item">
+                <div class="nav-icon">⚙️</div>
+                <div class="nav-label">Settings</div>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-title">Videos</div>
+        </div>
+
+        <div class="content-area">
+            <div class="input-section">
+                <label class="input-label">Insert URL here</label>
+                <input type="text" class="input-box" placeholder="https://example.com/video">
+            </div>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-text">or</div>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="upload-section" onclick="document.getElementById('uploadInput').click();">
+                <div class="upload-icon">⬆️</div>
+                <label class="upload-label">upload</label>
+                <p class="upload-sublabel">Click to select a file or drag and drop</p>
+                <input type="file" id="uploadInput" accept="video/*">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Handle file upload
+        document.getElementById('uploadInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                console.log('File selected:', file.name);
+                alert('File selected: ' + file.name);
+            }
+        });
+
+        // Handle drag and drop
+        const uploadSection = document.querySelector('.upload-section');
+        
+        uploadSection.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#1a1a4d';
+            this.style.backgroundColor = '#f0f0f8';
+        });
+
+        uploadSection.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#ddd';
+            this.style.backgroundColor = '#fafafa';
+        });
+
+        uploadSection.addEventListener('drop', function(e) {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                console.log('File dropped:', files[0].name);
+                alert('File dropped: ' + files[0].name);
+            }
+            this.style.borderColor = '#ddd';
+            this.style.backgroundColor = '#fafafa';
+        });
+    </script>
+</body>
+</html>
